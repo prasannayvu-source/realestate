@@ -1,0 +1,130 @@
+/* ============================================
+   PROJECTS PAGE STYLES
+   Suvarna Bhoomi Developers — Projects
+   Premium Animations
+   ============================================ */
+
+/* Page Banner entrance */
+.page-banner .hero-heading {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: heroFadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+}
+.page-banner .hero-subtext {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.55s forwards;
+}
+
+@keyframes heroFadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Filter Tabs */
+.filter-tab {
+  position: relative;
+  padding-bottom: 0.5rem;
+  transition: color 0.3s ease;
+}
+.filter-tab::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: #d4af37;
+  border-radius: 2px;
+  transition: width 0.3s ease, left 0.3s ease;
+}
+.filter-tab:hover::after {
+  width: 100%;
+  left: 0;
+}
+.filter-tab.active {
+  color: #d4af37;
+}
+.filter-tab.active::after {
+  width: 100%;
+  left: 0;
+}
+
+/* Project Grid Cards */
+.project-grid-card {
+  border-radius: 1rem;
+  overflow: hidden;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.project-grid-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1),
+              0 10px 20px rgba(0, 0, 0, 0.04);
+}
+
+/* Image zoom on hover */
+.project-grid-card .image-wrapper {
+  overflow: hidden;
+}
+.project-grid-card .image-wrapper img {
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+.project-grid-card:hover .image-wrapper img {
+  transform: scale(1.08);
+}
+
+/* Badge pulse on hover */
+.project-grid-card:hover .project-badge {
+  animation: badgePulse 0.5s ease;
+}
+@keyframes badgePulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+/* Status Badges */
+.badge-ongoing {
+  background: #dcfcea;
+  color: #158044;
+  transition: all 0.3s ease;
+}
+.badge-completed {
+  background: #f9eccc;
+  color: #995216;
+  transition: all 0.3s ease;
+}
+.badge-upcoming {
+  background: #e2eaeb;
+  color: #4c676e;
+  transition: all 0.3s ease;
+}
+
+/* Project detail links */
+.project-grid-card a {
+  transition: color 0.3s ease;
+}
+.project-grid-card:hover a {
+  color: #c47e14;
+}
+
+/* Amenity icons */
+.amenity-icon {
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+.amenity-icon:hover {
+  transform: scale(1.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-banner .hero-heading,
+  .page-banner .hero-subtext {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}

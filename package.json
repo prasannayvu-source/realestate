@@ -1,0 +1,19 @@
+{
+  "name": "suvarna-bhoomi-developers",
+  "version": "1.0.0",
+  "description": "Professional website for Suvarna Bhoomi Developers Pvt Ltd — Premium plots and land development in Tirupati, Andhra Pradesh.",
+  "private": true,
+  "scripts": {
+    "start": "npx serve . -l 3000",
+    "dev": "npx serve . -l 3000 --cors"
+  },
+  "keywords": [
+    "real-estate",
+    "tirupati",
+    "andhra-pradesh",
+    "residential-plots",
+    "land-development"
+  ],
+  "author": "Suvarna Bhoomi Developers Pvt Ltd",
+  "license": "UNLICENSED"
+}

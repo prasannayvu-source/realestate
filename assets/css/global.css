@@ -1,0 +1,401 @@
+/* ============================================
+   GLOBAL STYLES
+   Suvarna Bhoomi Developers — Global CSS
+   Premium Animations & Interactions
+   ============================================ */
+
+/* --- Smooth Scroll --- */
+html {
+  scroll-behavior: smooth;
+}
+
+/* --- Custom Scrollbar --- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f8f9fb;
+}
+::-webkit-scrollbar-thumb {
+  background: #0f4c81;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0a3560;
+}
+
+/* --- Selection Color --- */
+::selection {
+  background-color: #d4af37;
+  color: #0f4c81;
+}
+
+/* --- Dot Pattern Background --- */
+.dot-pattern::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+
+/* --- Header Styles --- */
+#site-header {
+  background: rgba(248, 248, 246, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#site-header.scrolled {
+  background: rgba(248, 248, 246, 0.98);
+  border-bottom-color: rgba(222, 222, 212, 0.6);
+  box-shadow: 0 1px 20px rgba(0, 0, 0, 0.06);
+}
+
+/* --- Active Nav Link --- */
+.nav-link {
+  position: relative;
+  transition: color 0.3s ease;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: #d4af37;
+  border-radius: 2px;
+  transition: width 0.3s ease, left 0.3s ease;
+}
+.nav-link:hover::after {
+  width: 100%;
+  left: 0;
+}
+.nav-link.active {
+  color: #d4af37;
+}
+.nav-link.active::after {
+  width: 100%;
+  left: 0;
+}
+
+/* ============================================
+   SCROLL REVEAL ANIMATIONS
+   ============================================ */
+
+/* Base state — hidden & offset */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+/* Slide from left */
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+/* Slide from right */
+.reveal-right {
+  opacity: 0;
+  transform: translateX(50px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+/* Scale up */
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+/* Revealed state */
+.reveal.revealed,
+.reveal-left.revealed,
+.reveal-right.revealed,
+.reveal-scale.revealed {
+  opacity: 1;
+  transform: translateY(0) translateX(0) scale(1);
+}
+
+/* Stagger delays */
+.reveal.delay-100, .reveal-left.delay-100, .reveal-right.delay-100, .reveal-scale.delay-100 { transition-delay: 0.1s; }
+.reveal.delay-200, .reveal-left.delay-200, .reveal-right.delay-200, .reveal-scale.delay-200 { transition-delay: 0.2s; }
+.reveal.delay-300, .reveal-left.delay-300, .reveal-right.delay-300, .reveal-scale.delay-300 { transition-delay: 0.3s; }
+.reveal.delay-400, .reveal-left.delay-400, .reveal-right.delay-400, .reveal-scale.delay-400 { transition-delay: 0.4s; }
+.reveal.delay-500 { transition-delay: 0.5s; }
+.reveal.delay-600 { transition-delay: 0.6s; }
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal-left, .reveal-right, .reveal-scale {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ============================================
+   WHATSAPP FLOATING LEAD BUTTON
+   ============================================ */
+
+/* Entrance animation — slide in from right after 2s */
+#whatsapp-fab-wrapper {
+  animation: fabSlideIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) 2s both;
+}
+@keyframes fabSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(80px) scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* Bounce animation on the button */
+#whatsapp-fab {
+  animation: whatsappBounce 3s ease-in-out 3.5s infinite;
+}
+@keyframes whatsappBounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  10% { transform: translateY(-6px); }
+  30% { transform: translateY(-4px); }
+  60% { transform: translateY(-2px); }
+}
+
+/* Tooltip caret uses border trick — styled in HTML via Tailwind */
+
+/* Mobile adjustments */
+@media (max-width: 640px) {
+  #whatsapp-fab-wrapper {
+    bottom: 1rem !important;
+    right: 1rem !important;
+  }
+  /* Hide tooltip on mobile — users tap, not hover */
+  #whatsapp-fab-wrapper > div:first-child {
+    display: none;
+  }
+}
+
+/* ============================================
+   SECTION DIVIDER
+   ============================================ */
+.section-divider {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #0f4c81, #d4af37);
+  border-radius: 3px;
+}
+
+/* ============================================
+   CARD HOVER EFFECTS
+   ============================================ */
+.card-hover {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.08),
+              0 10px 20px rgba(0, 0, 0, 0.04);
+}
+
+/* Card icon bounce on hover */
+.card-hover:hover .w-16,
+.card-hover:hover .w-14 {
+  animation: iconBounce 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes iconBounce {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+/* ============================================
+   IMAGE HOVER EFFECTS
+   ============================================ */
+.img-hover-zoom {
+  overflow: hidden;
+}
+.img-hover-zoom img {
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+.img-hover-zoom:hover img {
+  transform: scale(1.08);
+}
+
+/* ============================================
+   BUTTON EFFECTS
+   ============================================ */
+
+/* Primary button hover */
+.btn-primary {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+.btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Button Glow Sweep */
+.btn-glow {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-glow::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+  transition: left 0.6s ease;
+}
+.btn-glow:hover::before {
+  left: 100%;
+}
+.btn-glow:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+.btn-glow:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Ghost / Outline button */
+.btn-ghost {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-ghost:hover {
+  transform: translateY(-2px);
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Link with arrow hover */
+a[href] svg {
+  transition: transform 0.3s ease;
+}
+a[href]:hover svg {
+  transform: translateX(4px);
+}
+
+/* ============================================
+   GRADIENT TEXT
+   ============================================ */
+.gradient-text {
+  background: linear-gradient(135deg, #0f4c81 0%, #3a74ad 50%, #d4af37 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================
+   GLASS CARD
+   ============================================ */
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* ============================================
+   HERO GRADIENT OVERLAY
+   ============================================ */
+.hero-overlay {
+  background: linear-gradient(
+    135deg,
+    rgba(10, 32, 56, 0.9) 0%,
+    rgba(10, 32, 56, 0.6) 50%,
+    rgba(10, 32, 56, 0.3) 100%
+  );
+}
+
+/* --- Page Banner Gradient --- */
+.page-banner-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(10, 32, 56, 0.95) 0%,
+    rgba(10, 32, 56, 0.8) 100%
+  );
+}
+
+/* ============================================
+   COUNTER ANIMATION SUPPORT
+   ============================================ */
+.counter {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================
+   LOADING / SKELETON STATE
+   ============================================ */
+.skeleton {
+  background: linear-gradient(90deg, #efefe9 25%, #deded4 50%, #efefe9 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ============================================
+   FLOATING ANIMATION (decorative elements)
+   ============================================ */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.float-anim {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* ============================================
+   SECTION BORDER GROW (on scroll)
+   ============================================ */
+.section-line {
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #0f4c81, #d4af37);
+  border-radius: 3px;
+  transition: width 1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
+}
+.section-line.revealed {
+  width: 60px;
+}
+
+/* ============================================
+   STAT COUNTER BAR (glass cards)
+   ============================================ */
+.stat-item {
+  transition: transform 0.3s ease;
+}
+.stat-item:hover {
+  transform: scale(1.05);
+}
